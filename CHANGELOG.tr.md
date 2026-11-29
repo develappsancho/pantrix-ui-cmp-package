@@ -8,6 +8,34 @@ Pantrix UI'da nelerin değiştiği, kütüphaneyi kullanan biri için.
 *   **Kırıcı değişiklikler:** 1.0.0'a kadar bir minor sürüm API'yi bozabilir. Bozan bir değişiklik **Kırıcı** diye işaretlenir.
 *   **Hangi değişiklik satır alır:** hangilerinin aldığını ve satırın nasıl yazıldığını CONTRIBUTING.tr.md anlatır.
 
+## [0.2.3] - 2026-11-29
+
+0.2.3, bir komut paletinin yalnızca uygulamanın bulabildiklerini de listelemesini sağlar. `PantrixCommandPalette`'e yazılanı uygulama `query` olarak okur; kendi aramasının, örneğin sunucusunun bulduğu komutlar `PantrixCommand.alwaysListed` ile, yazılan ne olursa olsun listelenir. Arama yanıtlamamışken `searching` alana bir spinner koyar, boş bir liste de arandığını söyler; yanıt gelirken vurgu taşındığı yerde kalır. `PantrixCommandPalette`'in bir çağrısı olduğu gibidir; onu çağıran, 0.2.2'ye karşı derlenmiş kod yeniden derlenir: iki yeni parametre `tagKey`'in önünde durur. 0.2.2'nin `PantrixCommand`'ına karşı derlenmiş kod çalışmayı sürdürür.
+
+### Eklenenler
+
+#### Bileşenler
+
+`com.pantrixui:components`
+
+*   `PantrixCommandPalette`'in `query`'si, alanına yazılan, dışarıda tutulan: bir uygulama onu, değiştikçe kendi komutlarını, örneğin sunucusunda, aramak için okur. Palet kapanırken onu yine boşaltır.
+*   `PantrixCommandPalette`'in `searching`'i: uygulamanın araması yanıtlamamışken alanın sonunda bir spinner durur, boş bir liste de hiçbir şeyin eşleşmediğini değil, arandığını söyler.
+*   `PantrixCommand.alwaysListed`, uygulamanın kendisinin bulduğu bir komut için: yazılan ne olursa olsun listelenir, grubunda ilk ve verildiği sırayla. 0.2.2'nin kurucusuyla derlenmiş kod çalışmayı sürdürür.
+
+#### Foundation
+
+`com.pantrixui:foundation`
+
+*   `PantrixStrings.searching`, aranan bir listenin, uygulamanın istediği arama yanıtlamamışken söylediği; İngilizce, Türkçe ve Arapça.
+
+### Değişenler
+
+#### Bileşenler
+
+`com.pantrixui:components`
+
+*   `PantrixCommandPalette`, aynı metin dururken komutları değişirse, bir uygulamanın araması yanıtladığında olduğu gibi, vurguyu taşındığı komutta tutar; yazmak onu yine ilk komuta getirir.
+
 ## [0.2.2] - 2026-11-28
 
 0.2.2, bir karşılaştırmanın satırlarında neyin yanlış olduğunu söylemesini sağlar. `PantrixDiffView`, `PantrixCodeBlock`'un çizdiği gibi, bir satırın iki tarafına da bir `CodeMark` çizer: çubuğunu, satırın altında da mesajını, onu söyleyeni ve eylemlerini; işaretli bir satır hiç katlanmaz. Kodlama asistanlarının belgeleri, kütüphane büyüdükçe eskiyen sayılar yazmaz. 0.2.1'e karşı derlenmiş kod çalışmayı sürdürür: yeni olan, eskinin yanına eklenir.

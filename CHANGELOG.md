@@ -10,6 +10,44 @@ What changed in Pantrix UI, for someone who uses the library.
 - **What gets a line:** CONTRIBUTING.md says which changes get one, and how it is
   written.
 
+## [0.2.3] - 2026-11-29
+
+0.2.3 lets a command palette list what only the app can find. What is typed in `PantrixCommandPalette` is the app's
+to read, as `query`, and the commands its own search finds, on its server say, are listed whatever is typed with
+`PantrixCommand.alwaysListed`. While that search has not answered, `searching` puts a spinner in the field and an
+empty list says that it is being searched; the highlight stays where it was moved as the answer comes in. A call of
+`PantrixCommandPalette` is as it was, and code built against 0.2.2 that calls it is built again: the two new
+parameters stand before `tagKey`. Code built against 0.2.2's `PantrixCommand` keeps working.
+
+### Added
+
+#### Components
+
+`com.pantrixui:components`
+
+- `PantrixCommandPalette`'s `query`, what is typed in its field, hoisted: an app reads it to search for commands of
+  its own as it changes, such as on its server. The palette still empties it as it closes.
+- `PantrixCommandPalette`'s `searching`: while the app's search has not answered, a spinner stands at the field's end
+  and a list with nothing in it says that it is being searched, not that nothing matches.
+- `PantrixCommand.alwaysListed`, for a command the app found itself: it is listed whatever is typed, first in its
+  group and in the order it was given. Code built against 0.2.2's constructor keeps working.
+
+#### Foundation
+
+`com.pantrixui:foundation`
+
+- `PantrixStrings.searching`, what a list that is being searched says while the search the app asked for has not
+  answered, in English, Turkish and Arabic.
+
+### Changed
+
+#### Components
+
+`com.pantrixui:components`
+
+- `PantrixCommandPalette` keeps the highlight on the command it was moved to while its commands change under the same
+  text, as when an app's search answers; typing still starts it again at the first command.
+
 ## [0.2.2] - 2026-11-28
 
 0.2.2 lets a comparison say what is wrong on its lines. `PantrixDiffView` draws a `CodeMark` on either side of a

@@ -7,7 +7,7 @@ masaüstü ve web'de, doğrudan Compose Foundation üzerine kurulu, Material'a b
 yerdir: Maven paketleri, notlarıyla sürümleri ve her platformdaki demo uygulaması. Kütüphanenin kaynağı kendi deposunda
 durur.
 
-Son sürüm **0.2.2**, 2026-11-28 tarihli: [sürümü](https://github.com/develappsancho/pantrix-ui-cmp-package/releases/tag/v0.2.2), her paketteki değişikliklerle;
+Son sürüm **0.2.3**, 2026-11-29 tarihli: [sürümü](https://github.com/develappsancho/pantrix-ui-cmp-package/releases/tag/v0.2.3), her paketteki değişikliklerle;
 [değişiklik günlüğü](./CHANGELOG.tr.md) ve [bütün sürümler](./versions.json).
 
 ## Paketler
@@ -66,37 +66,37 @@ Bir modülün bağımlılığı da:
 
 ```kotlin
 dependencies {
-    implementation("com.pantrixui:components:0.2.2")
+    implementation("com.pantrixui:components:0.2.3")
 }
 ```
 
 ## Demo
 
-Demo her bileşeni örnekleri ve kodlarıyla gösterir. Dosyaları [her sürüme](https://github.com/develappsancho/pantrix-ui-cmp-package/releases/tag/v0.2.2) eklidir:
+Demo her bileşeni örnekleri ve kodlarıyla gösterir. Dosyaları [her sürüme](https://github.com/develappsancho/pantrix-ui-cmp-package/releases/tag/v0.2.3) eklidir:
 
 | Platform | Dosya | Nasıl açılır |
 | :--- | :--- | :--- |
-| Android 11 (API 30) ve üstü | `PantrixUI-0.2.2.apk` | Bir cihaza ya da emülatöre kurulur: `adb install PantrixUI-0.2.2.apk` |
-| macOS, Apple silikonlu Mac'te | `PantrixUI-0.2.2.dmg` | Açılır, PantrixUI Uygulamalar'a taşınır. Apple tarafından noterlenmiş, imzalıdır. |
-| iOS simülatörü, Apple silikonlu Mac'te | `PantrixUI-0.2.2-ios-simulator.zip` | Zip açılır, uygulama açık bir simülatöre kurulur: `xcrun simctl install booted PantrixUI.app` |
+| Android 11 (API 30) ve üstü | `PantrixUI-0.2.3.apk` | Bir cihaza ya da emülatöre kurulur: `adb install PantrixUI-0.2.3.apk` |
+| macOS, Apple silikonlu Mac'te | `PantrixUI-0.2.3.dmg` | Açılır, PantrixUI Uygulamalar'a taşınır. Apple tarafından noterlenmiş, imzalıdır. |
+| iOS simülatörü, Apple silikonlu Mac'te | `PantrixUI-0.2.3-ios-simulator.zip` | Zip açılır, uygulama açık bir simülatöre kurulur: `xcrun simctl install booted PantrixUI.app` |
 | Web | [https://develappsancho.github.io/pantrix-ui-cmp-package/](https://develappsancho.github.io/pantrix-ui-cmp-package/) | WebAssembly'nin çöp toplayıcısını destekleyen bir tarayıcıda: Chrome ya da Edge 119, Firefox 120, Safari 18.2 ve üstü |
 
 ## Kodlama asistanları için
 
 Pantrix UI kodlama asistanları (Claude Code, Cursor, Claude Desktop…) için belgelerini kendi kaynaklarından yazar;
-böylece bir asistan Material'ın değil, Pantrix'in bileşenlerini yazar. Sürümle gelenlerin hepsi 0.2.2
+böylece bir asistan Material'ın değil, Pantrix'in bileşenlerini yazar. Sürümle gelenlerin hepsi 0.2.3
 sürümündendir:
 
 | Ne | Nerede | Nasıl verilir |
 | :--- | :--- | :--- |
 | Claude Code eklentisi, `pantrix-ui` becerisiyle ve <https://pantrixui.com/mcp> adresindeki MCP sunucusuyla | Bu depo; aynı zamanda bir eklenti pazarı | `claude plugin marketplace add develappsancho/pantrix-ui-cmp-package`, ardından `claude plugin install pantrix-ui@pantrix-ui` |
 | Pantrix UI'ın sitesindeki MCP sunucusu, sitenin derlendiği sürümde | <https://pantrixui.com/mcp>, HTTP üzerinden | `claude mcp add --transport http pantrix-ui https://pantrixui.com/mcp`, ya da bir istemcinin `mcpServers` alanında `"type": "http"` ve `"url"` |
-| MCP sunucusu: kendi başına çalışan tek bir jar, JDK 17 ve üstünde | [Sürüme](https://github.com/develappsancho/pantrix-ui-cmp-package/releases/tag/v0.2.2) ekli `mcp-0.2.2-all.jar`; yerel yayından sonra `~/.m2/repository/com/pantrixui/mcp/0.2.2/` içinde de | `claude mcp add pantrix-ui -- java -jar <yol>/mcp-0.2.2-all.jar`, ya da bir istemcinin `mcpServers` alanında aynı komut |
-| Yalnızca beceri | Sürüme ekli `pantrix-ui-skill-0.2.2.zip` | Bir uygulamanın deposunda `.claude/skills/` içine açılır; ekip onu git'ten alır |
+| MCP sunucusu: kendi başına çalışan tek bir jar, JDK 17 ve üstünde | [Sürüme](https://github.com/develappsancho/pantrix-ui-cmp-package/releases/tag/v0.2.3) ekli `mcp-0.2.3-all.jar`; yerel yayından sonra `~/.m2/repository/com/pantrixui/mcp/0.2.3/` içinde de | `claude mcp add pantrix-ui -- java -jar <yol>/mcp-0.2.3-all.jar`, ya da bir istemcinin `mcpServers` alanında aynı komut |
+| Yalnızca beceri | Sürüme ekli `pantrix-ui-skill-0.2.3.zip` | Bir uygulamanın deposunda `.claude/skills/` içine açılır; ekip onu git'ten alır |
 | `llms.txt` ve götürdüğü belgeler | [https://develappsancho.github.io/pantrix-ui-cmp-package/llms.txt](https://develappsancho.github.io/pantrix-ui-cmp-package/llms.txt) | Ne beceri ne MCP okuyan bir asistana verilir |
 
-Jar beceriyi ve belgeleri de yazar: `java -jar mcp-0.2.2-all.jar skill .claude/skills` ve
-`java -jar mcp-0.2.2-all.jar docs <klasör>`.
+Jar beceriyi ve belgeleri de yazar: `java -jar mcp-0.2.3-all.jar skill .claude/skills` ve
+`java -jar mcp-0.2.3-all.jar docs <klasör>`.
 
 ## Lisans
 
