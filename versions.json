@@ -1,6 +1,83 @@
 {
-  "latest": "0.2.3",
+  "latest": "0.3.0",
   "versions": [
+    {
+      "version": "0.3.0",
+      "date": "2026-12-03",
+      "tag": "v0.3.0",
+      "since": "v0.2.3",
+      "commit": "a09761b33e02",
+      "kotlin": "2.5.0",
+      "compose": "1.13.0",
+      "notes": {
+        "en": "https://github.com/develappsancho/pantrix-ui-cmp-package/blob/main/releases/0.3.0/RELEASE_NOTES.md",
+        "tr": "https://github.com/develappsancho/pantrix-ui-cmp-package/blob/main/releases/0.3.0/RELEASE_NOTES.tr.md"
+      },
+      "packages": [
+        {
+          "artifact": "com.pantrixui:components",
+          "jar": 8525890,
+          "declarations": 4509,
+          "added": 6,
+          "changed": 0,
+          "removed": 0,
+          "files": 189,
+          "commits": 4
+        },
+        {
+          "artifact": "com.pantrixui:mcp",
+          "jar": 6591215,
+          "files": 1,
+          "commits": 1
+        },
+        {
+          "artifact": "com.pantrixui:detekt-rules",
+          "jar": 99990,
+          "files": 0,
+          "commits": 0
+        },
+        {
+          "artifact": "com.pantrixui:annotations",
+          "jar": 3901,
+          "declarations": 13,
+          "added": 0,
+          "changed": 0,
+          "removed": 0,
+          "files": 0,
+          "commits": 0
+        },
+        {
+          "artifact": "com.pantrixui:foundation",
+          "jar": 909313,
+          "declarations": 1714,
+          "added": 0,
+          "changed": 0,
+          "removed": 0,
+          "files": 7,
+          "commits": 4
+        },
+        {
+          "artifact": "com.pantrixui:material3",
+          "jar": 23265,
+          "declarations": 21,
+          "added": 0,
+          "changed": 0,
+          "removed": 0,
+          "files": 0,
+          "commits": 0
+        },
+        {
+          "artifact": "com.pantrixui:testing",
+          "jar": 51222,
+          "declarations": 91,
+          "added": 0,
+          "changed": 0,
+          "removed": 0,
+          "files": 0,
+          "commits": 0
+        }
+      ]
+    },
     {
       "version": "0.2.3",
       "date": "2026-11-29",

@@ -10,6 +10,59 @@ What changed in Pantrix UI, for someone who uses the library.
 - **What gets a line:** CONTRIBUTING.md says which changes get one, and how it is
   written.
 
+## [0.3.0] - 2026-12-03
+
+0.3.0 moves Pantrix UI to Kotlin 2.5.0 and Compose Multiplatform 1.13.0. An app that takes it builds with Kotlin
+2.5.0 or newer and compiles its Android modules against Android 37.1, as Compose 1.13.0 asks; that is the one break.
+The `String` overloads of the text fields that take a `visualTransformation` are deprecated with Compose's
+`VisualTransformation`, and a call that gives none keeps working as it is. Charts export again where Compose 1.13
+stopped a drawing with an arc, keep what the keys pointed at under a mouse that stands still, and a JSON view on the
+JS build shows the line its caller selects.
+On iOS a checkbox, a switch and a multi-select's option are told to assistive technologies as a toggle with its
+value, as Compose 1.13 tells them, and no longer as selected: an app's UI test there reads their value.
+
+### Changed
+
+- **Breaking:** Pantrix UI is built with Kotlin 2.5.0 and Compose Multiplatform 1.13.0, and brings Compose 1.13.0 to
+  an app that depends on it: the app builds with Kotlin 2.5.0 or newer, and its Android modules compile against
+  Android 37.1 (`compileSdk { version = release(37) { minorApiLevel = 1 } }`), which Compose 1.13.0 asks for.
+
+#### Components
+
+`com.pantrixui:components`
+
+- On iOS `PantrixCheckbox`, `PantrixSwitchButton` and the options of `PantrixMultiSelect` are told to assistive
+  technologies as a toggle, with their state as their value, as Compose Multiplatform 1.13 tells every toggle: a
+  checkbox or a switch has the words of its state (`PantrixStrings.on` and `off`) and an option `1` or `0`, and none
+  of them is selected any longer. An app's UI test on iOS that looked for a checked one as selected, in Maestro or
+  XCUITest, reads its value instead.
+
+### Deprecated
+
+#### Components
+
+`com.pantrixui:components`
+
+- The `String` overloads of `PantrixTextField`, `PantrixFilledTextField`, `PantrixAutoResizeTextField` and
+  `PantrixFilledAutoResizeTextField` that take a `visualTransformation`, since Compose 1.13 deprecates
+  `VisualTransformation`: the text is shown through the `TextFieldState` overload's `outputTransformation`, and a
+  password is `PantrixSecureTextField`'s. A call that gives no `visualTransformation` takes a new `String` overload
+  without it, as it is, and code built against an earlier version keeps working.
+
+### Fixed
+
+#### Components
+
+`com.pantrixui:components`
+
+- A chart's export makes its file again on the desktop, iOS and the web with Compose Multiplatform 1.13: a pie, a
+  gauge, a rounded bar or any other arc had stopped it with an `IllegalArgumentException`.
+- `PantrixJsonView` shows the line its `selectedPath` names on the JS build with Compose Multiplatform 1.13 too, when
+  that path changes after a line was pressed: the line had stayed as it was until something else about it changed.
+- A chart keeps what the keys, a press or another chart sharing its `ChartState` went to while a mouse stands still
+  over it: the mouse no longer takes it back each time the chart lays itself out again, on Android and, with Compose
+  Multiplatform 1.13, on the desktop, iOS and the web.
+
 ## [0.2.3] - 2026-11-29
 
 0.2.3 lets a command palette list what only the app can find. What is typed in `PantrixCommandPalette` is the app's

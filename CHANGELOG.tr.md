@@ -8,6 +8,38 @@ Pantrix UI'da nelerin değiştiği, kütüphaneyi kullanan biri için.
 *   **Kırıcı değişiklikler:** 1.0.0'a kadar bir minor sürüm API'yi bozabilir. Bozan bir değişiklik **Kırıcı** diye işaretlenir.
 *   **Hangi değişiklik satır alır:** hangilerinin aldığını ve satırın nasıl yazıldığını CONTRIBUTING.tr.md anlatır.
 
+## [0.3.0] - 2026-12-03
+
+0.3.0, Pantrix UI'ı Kotlin 2.5.0'a ve Compose Multiplatform 1.13.0'a taşır. Onu alan bir uygulama Kotlin 2.5.0 ya da daha yenisiyle derlenir ve Android modüllerini Compose 1.13.0'ın istediği Android 37.1'e karşı derler; tek kırılma budur. Metin alanlarının `visualTransformation` alan `String` aşırı yüklemeleri Compose'un `VisualTransformation`'ıyla birlikte kullanımdan kalkar; onu vermeyen bir çağrı olduğu gibi çalışır. Grafikler, Compose 1.13'ün yaylı bir çizimde durdurduğu dışa aktarmayı yine yapar ve duran bir farenin altında klavyenin gösterdiği yeri tutar; JS derlemesindeki JSON görünümü de çağıranın seçtiği satırı gösterir. iOS'ta onay kutusu, anahtar ve çoklu seçimin seçeneği yardımcı teknolojilere, Compose 1.13'ün söylediği gibi, değeriyle bir aç/kapa denetimi olarak söylenir, artık seçili olarak değil: bir uygulamanın oradaki UI testi değerlerini okur.
+
+### Değişenler
+
+*   **Kırıcı:** Pantrix UI Kotlin 2.5.0 ve Compose Multiplatform 1.13.0 ile derleniyor ve ona bağlı bir uygulamaya Compose 1.13.0'ı getiriyor: uygulama Kotlin 2.5.0 ya da daha yenisiyle derlenir, Android modülleri de Compose 1.13.0'ın istediği Android 37.1'e karşı derlenir (`compileSdk { version = release(37) { minorApiLevel = 1 } }`).
+
+#### Bileşenler
+
+`com.pantrixui:components`
+
+*   iOS'ta `PantrixCheckbox`, `PantrixSwitchButton` ve `PantrixMultiSelect`'in seçenekleri yardımcı teknolojilere, Compose Multiplatform 1.13'ün her aç/kapa denetimini söylediği gibi, durumları değerleri olan bir aç/kapa denetimi olarak söyleniyor: onay kutusunun ya da anahtarın değeri durumunun sözü (`PantrixStrings.on` ve `off`), seçeneğinki `1` ya da `0`; hiçbiri artık seçili değil. iOS'ta işaretli olanı Maestro'da ya da XCUITest'te seçili diye arayan bir uygulama testi onun yerine değerini okur.
+
+### Kullanımdan kalkacaklar
+
+#### Bileşenler
+
+`com.pantrixui:components`
+
+*   `PantrixTextField`, `PantrixFilledTextField`, `PantrixAutoResizeTextField` ve `PantrixFilledAutoResizeTextField`'ın `visualTransformation` alan `String` aşırı yüklemeleri, Compose 1.13 `VisualTransformation`'ı kullanımdan kaldırdığı için: metin `TextFieldState` alan aşırı yüklemenin `outputTransformation`'ıyla gösterilir, şifre de `PantrixSecureTextField`'ındır. `visualTransformation` vermeyen bir çağrı onsuz yeni bir `String` aşırı yüklemesine, olduğu gibi gider; daha önceki bir sürüme karşı derlenmiş kod çalışmayı sürdürür.
+
+### Düzeltilenler
+
+#### Bileşenler
+
+`com.pantrixui:components`
+
+*   Bir grafiğin dışa aktarması Compose Multiplatform 1.13 ile masaüstünde, iOS'ta ve web'de dosyasını yine yapıyor: bir pasta, bir gösterge, köşesi yuvarlak bir çubuk ya da başka bir yay onu bir `IllegalArgumentException` ile durduruyordu.
+*   `PantrixJsonView`, Compose Multiplatform 1.13 ile JS derlemesinde de, bir satıra basıldıktan sonra `selectedPath` değişince onun gösterdiği satırı seçili gösteriyor: satır, onunla ilgili başka bir şey değişene kadar eski hâlinde kalıyordu.
+*   Bir grafik, üstünde bir fare dururken klavyenin, bir basışın ya da aynı `ChartState`'i paylaşan öteki grafiğin gittiği yeri tutuyor: grafik her yeniden yerleştiğinde fare onu artık geri almıyor; Android'de ve, Compose Multiplatform 1.13 ile, masaüstünde, iOS'ta ve web'de.
+
 ## [0.2.3] - 2026-11-29
 
 0.2.3, bir komut paletinin yalnızca uygulamanın bulabildiklerini de listelemesini sağlar. `PantrixCommandPalette`'e yazılanı uygulama `query` olarak okur; kendi aramasının, örneğin sunucusunun bulduğu komutlar `PantrixCommand.alwaysListed` ile, yazılan ne olursa olsun listelenir. Arama yanıtlamamışken `searching` alana bir spinner koyar, boş bir liste de arandığını söyler; yanıt gelirken vurgu taşındığı yerde kalır. `PantrixCommandPalette`'in bir çağrısı olduğu gibidir; onu çağıran, 0.2.2'ye karşı derlenmiş kod yeniden derlenir: iki yeni parametre `tagKey`'in önünde durur. 0.2.2'nin `PantrixCommand`'ına karşı derlenmiş kod çalışmayı sürdürür.

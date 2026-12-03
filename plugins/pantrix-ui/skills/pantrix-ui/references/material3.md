@@ -6,7 +6,7 @@ depends on it, and the library itself has no Material.
 
 ```kotlin
 commonMain.dependencies {
-    implementation("com.pantrixui:material3:0.2.3")
+    implementation("com.pantrixui:material3:0.3.0")
 }
 ```
 
