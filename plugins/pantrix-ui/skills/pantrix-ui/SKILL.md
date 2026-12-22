@@ -35,8 +35,9 @@ Every name, parameter and example of the library is in its documents; nothing ab
    `BasicText`, `BasicTextField` or `BasicSecureTextField`: those miss the theme's type, its colours and what a screen
    reader is told.
 3. **Values from the theme.** Colours come from `PantrixTheme.colors`, type from `PantrixTheme.typography`, gaps from
-   `PantrixTheme.spacing` and corners from `PantrixTheme.shapes`, not from a `Color(0xFF…)` or a `dp` written into a
-   screen. A component's own look changes through its `style` and `colors` parameters.
+   `PantrixTheme.spacing`, icon sizes from `PantrixTheme.iconSizes` and corners from `PantrixTheme.shapes`, not from
+   a `Color(0xFF…)` or a `dp` written into a screen. A component's own look changes through its `style` and `colors`
+   parameters.
 4. **Every control a `tagKey`.** A button, a field, a switch, a select gets a `tagKey`, the same in every language:
    `PantrixButton(tagKey = "save")` is tagged `Button_save`, and inside `TestScope("Checkout") { … }` it is
    `Checkout.Button_save`. A control bound to a form's field takes the field's `id` instead. A tag is never built from
