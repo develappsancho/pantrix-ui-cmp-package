@@ -17,11 +17,11 @@ state, a screen reader's reading and its tags. Each chart has a page of its own 
 | A known amount of work done | `PantrixProgressCircle` |
 | A run of steps, each in a state | `PantrixStatusTracker` |
 | The run of a number in the room of a word | `PantrixSparkline` |
-| Points set out by two values, bubbles by a third | `PantrixScatterChart` |
+| Points set out by two values, bubbles by a third | `PantrixScatterChart`; what the bubbles measure is `sizes = BubbleSizes(title = …)` |
 | Several measures of one thing | `PantrixRadarChart` |
 | Bars round a middle: a value by direction or by month | `PantrixPolarChart` |
 | A grid of values: hours by weekdays | `PantrixHeatmap` |
-| Stages fewer and fewer get through | `PantrixFunnelChart`; a product's step funnel as `shape = FunnelShape.Steps`, `horizontal = true`, with `loss = FunnelLoss()` (its count's `format`, `countColor` and `countWeight`) and the step's own words in `stageHead` and `stageFoot` |
+| Stages fewer and fewer get through | `PantrixFunnelChart`; a product's step funnel as `shape = FunnelShape.Steps`, `orientation = Orientation.Horizontal`, with `loss = FunnelLoss()` (its count's `format`, `countColor` and `countWeight`) and the step's own words in `stageHead` and `stageFoot` |
 | What flows from where to where | `PantrixSankeyChart` |
 | The tasks of a plan along time | `PantrixGanttChart` |
 
@@ -70,7 +70,7 @@ fun SalesChart(sales: List<MonthSales>) {
 - **A tooltip that stays.** `ChartTooltip(pin = true)` keeps a pressed place's card open, with a close at its head,
   until the reader closes it or presses another; a place set as `ChartState.selection` opens held. Use it for figures
   read at leisure, never a dialog of the screen's own over the chart.
-- **Heatmap thresholds.** `HeatmapScale(bands = listOf(HeatmapBand(from, color, name)))` colours by named bands, which
+- **Heatmap thresholds.** `ChartColorScale(bands = listOf(ChartColorBand(from, color, name)))` colours by named bands, which
   the legend writes; `PantrixHeatmap(plainColumns = setOf(…))` leaves a column unshaded and off the scale, as a
   retention grid's cohort size.
 - **Numbers** are written in the theme's language: `12K` beside an axis, in full in the tooltip; `format` writes them

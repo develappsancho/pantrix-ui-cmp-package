@@ -226,7 +226,7 @@ fun MailShell() {
   selected view under it. An underline as wide as the label is `TabsStyle(indicatorWidth = TabIndicatorWidth.Content)`,
   and the labels' type and weights are `labelRole`, `labelWeight` and `selectedLabelWeight`; labels that start at the
   row's edge and stand apart are `horizontalPadding = 0.dp`, `edgePadding = 0.dp` and `gap = …`.
-- **A count on a sidebar's row** is `SidebarItem(badge = NavigationBadge(…))`, not words in its `detail`. A live state's
+- **A count on a sidebar's row** is `SidebarItem(badge = ItemBadge(…))`, not words in its `detail`. A live state's
   dot is `PantrixTag(dot = true, pulse = true)` or `PantrixBadge(pulse = true)`; a tag's own mark, a workspace's
   initials, is `PantrixTag(leading = …)`.
 

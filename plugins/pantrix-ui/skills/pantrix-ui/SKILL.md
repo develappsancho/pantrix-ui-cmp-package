@@ -72,7 +72,7 @@ Every name, parameter and example of the library is in its documents; nothing ab
 | `TopAppBar`, `CenterAlignedTopAppBar` | `PantrixTopBar` (centred on iOS by itself) |
 | A `Row` of buttons and `IconButton`s over a pane, with a `DropdownMenu` behind a "⋯" for what does not fit | `PantrixToolbar` with `ToolbarItem`s: buttons turn into their icons and then fold into its own "…" menu by `priority` |
 | A short `Row` of `Text` and small buttons at a window's or a pane's foot: a document's size, a caret's line and column | `PantrixStatusBar` with `text`, `button` and `item` at its `start` and `end`; its buttons are pressed past it up to the touch target |
-| `NavigationBar`, `NavigationRail` | `PantrixNavigationBar`, `PantrixNavigationRail` |
+| `NavigationBar`, `NavigationRail` | `PantrixNavigationBar`, `PantrixNavigationRail`; `alwaysShowLabel = false` is `labels = NavigationLabels.Selected` |
 | `PermanentNavigationDrawer` | `PantrixSidebar`; a narrow window takes a `PantrixNavigationBar`, not a modal drawer |
 | `Button`, `OutlinedButton`, `TextButton`, `FilledTonalButton` | `PantrixButton` with `variant = ButtonVariant.Solid`, `Outline`, `Text`, `Soft` |
 | `IconButton` | `PantrixIconButton` |

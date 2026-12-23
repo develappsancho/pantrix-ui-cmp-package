@@ -5,8 +5,155 @@ English: [CHANGELOG.md](./CHANGELOG.md)
 Pantrix UI'da nelerin değiştiği, kütüphaneyi kullanan biri için.
 
 *   **Biçim:** bu dosya [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)'u, sürümler de [Semantic Versioning](https://semver.org/spec/v2.0.0.html)'i izler.
-*   **Kırıcı değişiklikler:** 1.0.0'a kadar bir minor sürüm API'yi bozabilir. Bozan bir değişiklik **Kırıcı** diye işaretlenir.
+*   **Kırıcı değişiklikler:** 1.x içinde bir sürümle derlenen bir uygulama, sonraki her sürümle olduğu gibi derlenir; söz CONTRIBUTING.tr.md'dedir. 1.0.0'dan önce bir minor sürüm API'yi bozabiliyordu. Bozan bir değişiklik **Kırıcı** diye işaretlenir.
 *   **Hangi değişiklik satır alır:** hangilerinin aldığını ve satırın nasıl yazıldığını CONTRIBUTING.tr.md anlatır.
+
+## [1.0.0] - 2026-12-23
+
+1.0.0, Pantrix UI'ın ilk kararlı sürümüdür: Android, iOS, masaüstü ve web için, içinde Material olmadan Compose Foundation üstüne kurulu 108 bileşen. Bundan sonra 1.x'in bir sürümüyle derlenen bir uygulama, sonraki her sürümle olduğu gibi derlenir (CONTRIBUTING.tr.md). Bu yüzden API'de değişecek ne kaldıysa burada, tek seferde değişir: bir dil paketinin sözcükleri, grafiklerin yığılması, yönü ve adları, her grafikte tek bir parametre sırası, sekmelerle gezinme için tek bir rozet; kullanımdan kaldırılmış ya da gizli olanlar da gider. Her biri aşağıda, yerine geçenle birlikte **Kırıcı** diye işaretlidir; 0.4.0'dan gelen bir uygulama yalnızca orada adı geçen çağrıları değiştirir.
+Gezinme bar'ının ve şeridinin hangi etiketleri yazacağını, şeride bir alt bölüm ve bir hizalama, sekmeye yuvalar, iki parmakla taşınan bir graf ve bir grafiğin etiketlerinin yazılma sırasını getirir; oklar gezinmede dolaşır ve yoğun grafikler birkaç kat hızlı çizilir.
+
+### Eklenenler
+
+#### Foundation
+
+`com.pantrixui:foundation`
+
+*   `ShapeRole.ExtraLarge`: bir bileşenin şeklinin, `PantrixShapes.xl` için bir adı olmayan adımı.
+*   `PantrixStrings.minusSign`: bir paketin sıfırın altındaki bir niceliğin önüne yazdığı işaret, verilmedikçe `-`.
+*   `PantrixIcons.Home`, `Bell` ve `Grid`; bulunulan hedef için dolu çizilen dokuz ikon, `HomeFilled`, `BellFilled`, `GridFilled`, `InboxFilled`, `StarFilled`, `FolderFilled`, `PersonFilled`, `CalendarFilled` ve `SettingsFilled`; ve bütün seti bir listede veren `PantrixIcons.all`.
+*   `PantrixOpacity`: bileşenlerin bir rengin ne kadarını üstlerine ve altlarına serdiği, `Hover`, `Press`, `LineOnFill` ve üç pay daha; uygulamanın kendi kontrolü için.
+*   `ComponentTokenOverrides` bir markanın açıp kapattıklarını (`flags`) ve verdiği süreleri (`millis`) de alıyor: `"switch.thumbAlwaysLight"`, `"tooltip.pointerRestMillis"`.
+*   `PantrixTimePoint.parseDateMath`, UTC'den farkı yazılmayan bir anı ve yalnız bir günü de okuyor: `offsetAt`'in söylediği saatte, verilmedikçe cihazınkinde.
+*   `PantrixStrings`'te `named`, `valueRange` ve `sentenceSeparator` var: bir grafiğin ekran okuyucuya söylediklerini birleştirdiği sözler.
+
+#### Bileşenler
+
+`com.pantrixui:components`
+
+*   `NavigationLabels`: `PantrixNavigationBar` ya da `PantrixNavigationRail`'in hangi hedeflerinin etiketini yazdığı: hepsi, yalnızca bulunulan hedef, ya da hiçbiri.
+*   `PantrixNavigationRail` dibinde duran bir `footer` alıyor; `alignment` hedeflerini başlıkla alt yuvanın arasındaki yerin üstüne, ortasına ya da altına koyuyor.
+*   Ok tuşları `PantrixNavigationBar`'da, `PantrixNavigationRail`'de, `PantrixSidebar`'da ve onun rayındaki bir bölümün açtığında odağı hedeften hedefe taşıyor, seçmeden.
+*   `TabItem`, `SegmentOption` gibi, `leading` ve `trailing` yuvalarını alıyor: bir sekmenin etiketinin yanında bir söz ya da bir `PantrixTag`.
+*   `PantrixTopBar`'ın `expandedTitleStyle`'ı: çöken bir bar'ın büyük başlığının yazıldığı stil.
+*   Tek satırlık bir `PantrixText`, `overflow`'u `TextOverflow.MiddleEllipsis` ya da `TextOverflow.StartEllipsis` ise her platformda ortasından ve başından kesiliyor: Compose bunu yalnızca Android'de yapıyor.
+*   `pantrixTextLinkStyles`: uygulamanın kendi metninin içindeki bir bağlantı için `PantrixLink`'in görünüşü.
+*   `PopoverColors`, `DialogColors` ve `SheetColors`'ın `content`'i: içlerindekilerin yazıldığı renk.
+*   `PantrixPopover`'ın `passesPresses`'i: dışına basmak onu kapatıyor ve bastığı şeye de ulaşıyor; tek basış bir popover'dan ötekine geçiyor.
+*   `PantrixGraph`'ın `panning`'i: `GraphPanning.TwoFingers` ile grafiğe düşen tek parmak, içinde durduğu sayfayı kaydırıyor, grafiği iki parmak taşıyor.
+*   `PantrixCodeBlock` ve `PantrixJsonView`'ın kopyalama düğmesinin adını bir ipucu söylüyor.
+*   İmlecin olduğu yerde, `PantrixDataTable`'ın listesinin sıralandığı adların altında, adlar sığmadığı sürece bir kaydırma çubuğu duruyor.
+*   `ChartDataLabels` bir `priority` alıyor: grafikte hepsine yer yoksa hangi değerlerin etiketinin önce yazılacağı; sırayla, en büyük ya da en son (`ChartDataLabelPriority`).
+*   Bir grafikte ok tuşlarının gittiği yer ekran okuyucuya söyleniyor, yakından bakılan grafik de hangi kısmının göründüğünü söylüyor.
+
+#### Araçlar
+
+`com.pantrixui:detekt-rules`
+
+*   `UntaggedControl` artık `onSelect` verilip `tagKey` verilmeyen bir grafiği de bildiriyor: `PantrixChart` ile ailesinin grafikleri, `PantrixPieChart`'tan `PantrixGanttChart`'a kadar ötekiler ve `PantrixStatusTracker`. `onSelect` verilmeyen grafiğe dokunmuyor.
+*   Açılmadıkça kapalı duran `DrawnPastTheFile`: bir grafiğin çizdiği, SVG ve PDF dosyasının tutmayacağı şeyi, örneğin bir katmanı, bir görseli ya da dairesel bir geçişi bildirir.
+
+### Değişenler
+
+#### Foundation
+
+`com.pantrixui:foundation`
+
+*   **Kırıcı:** Bir `PantrixStrings` paketi başka birinden yalnızca değişen sözcüklerle kuruluyor: `copy(close = "Schließen")` yerine `PantrixStrings.English.copy { close = "Schließen" }`. Kurucusu artık herkese açık değil. Sözcükler eskisi gibi okunuyor, `PantrixTheme.strings.close`, ve sonraki bir sürümde eklenen bir sözcük hiçbir paketi bozmuyor.
+
+#### Bileşenler
+
+`com.pantrixui:components`
+
+*   **Kırıcı:** `PantrixBarChart` ve `PantrixAreaChart` yalnızca `stacking` ile yığılıyor: `stacked = true` yerine `ChartStacking.Normal`, paylar için `ChartStacking.Percent`, yığmamak için söylenmedikçe geçerli olan `null`.
+*   **Kırıcı:** `PantrixBarChart`, `PantrixRangeChart` ve `PantrixWaterfallChart`, `PantrixChart`'ın aldığı `orientation`'ı alıyor: `horizontal = true` yerine `ChartOrientation.Horizontal`. `PantrixFunnelChart` Compose'unkini alıyor: `Orientation.Horizontal`.
+*   **Kırıcı:** Bir `TabItem`'ın, `NavigationItem`'ın ve `SidebarItem`'ın rozeti artık `ItemBadge`: aynı alanlarla `TabBadge` ve `NavigationBadge`'in yerini alıyor.
+*   **Kırıcı:** `PantrixScatterChart`'a balonları `sizes` anlatıyor: `sizeAxis`'in `ChartAxis`'i yerine `title`, `format` ve `max` alanlı bir `BubbleSizes`.
+*   **Kırıcı:** `SankeyAlign.Start` ve `SankeyAlign.End`, sağdan sola okunan bir dilde yer değiştiren `Left` ve `Right`'ın yeni adları.
+*   **Kırıcı:** Birkaç grafiğin aldığı şeyin adı artık tek bir grafiğin adı değil: `RadarGrid` yerine `RadialGrid`, `HeatmapScale` ve `HeatmapBand` yerine `chart.common`'daki `ChartColorScale` ve `ChartColorBand`, `DecimationAlgorithm` yerine `ChartDecimationAlgorithm`.
+*   **Kırıcı:** Her grafik parametrelerini tek bir sırayla alıyor; iki ağaç da `trailing`'i ve `rowAction`'ı `style`'dan önce. Argümanlarını adıyla veren bir çağrı olduğu gibi kalıyor; `PantrixPieChart`, `PantrixScatterChart`, `PantrixRadarChart`, `PantrixPolarChart`, `PantrixHeatmap`, `PantrixTreemap`, `PantrixFunnelChart`, `PantrixSankeyChart`, `PantrixGanttChart`, `PantrixGauge`, `PantrixMeterGroup`, `PantrixStatusTracker` ya da `PantrixSparkline`'a sırayla verenler adlarını yazıyor.
+*   **Kırıcı:** `PantrixDialog` ve `PantrixSheet`'te `title`, isteğe bağlı bir parametre gibi `modifier`'dan sonra geliyor.
+*   **Kırıcı:** `PantrixNavigationBar`, `showLabels` yerine `labels` alıyor: `NavigationLabels.Always` ya da `NavigationLabels.Never`.
+*   **Kırıcı:** `PantrixProgressCircle` ve `ProgressCircleStyle` artık spinner'ın yanında, `com.pantrixui.components.elements.progresscircle`'da; yalnızca import değişiyor.
+*   **Kırıcı:** Bir `PantrixSidebar`'ın rayındaki ipuçları, satırları gibi sidebar'ın kendi etiketinin içinde etiketleniyor: aynı öğeli iki rayın paylaştığı `Tooltip_<öğenin anahtarı>` yerine `Sidebar_<tagKey>.Tooltip_<öğenin anahtarı>`.
+*   `PantrixPopover`, `PantrixMenu` ve select'lerin, tarih ve saat alanlarının listeleri, yanında durdukları şey kaydırılıp görünmez olunca kapanmak istiyor; dışına basmak onları kapatıyorsa.
+*   Bir `PantrixCard`, `PantrixDialog` ya da `PantrixPopover` içindeki, stili verilmeyen bir yazı temanın `label`'ı yerine `body`'siyle yazılıyor; `PantrixCardSkeleton`'ın satırları da o boyda. Bir yazıyı eski hâline kendi stili, bir kartın bütününü `ProvidePantrixTextStyle(PantrixTheme.typography.label)` getirir. O boydaki popover başlığı yarı kalın.
+*   Bir `PantrixGraph`'ın kartları kendi yakınlaştırma düğmelerinin üstündeki yere sığdırılıyor ve altlarından çekilebiliyor; dokunmayla kullanılan platformda düğmeler daha sıkı duruyor.
+*   `PantrixElasticDatePicker`'ın sözleri ekranı açık kaldıkça saati izliyor ("~ 15 dakika önce"); bir ucun paneli takvimine yeri olan yanda açılıyor, böylece sekmeden sekmeye yan değiştirmiyor.
+*   Hiçbir rolün olmayan bir renkle doldurulan `PantrixCard`'ın içindekiler `textPrimary` ile yazılıyor, içindeki çizgi kartın kendi kenarı gibi çiziliyor.
+*   `PantrixSidebar`'ın ikonu olmayan bir üst düzey satırı rayda ok yerine etiketinin ilk harfiyle duruyor.
+*   Kod bloğunun, kod düzenleyicinin ve fark görünümünün renklerindeki `annotation`, verilmedikçe temanın danger rolü yerine `textSecondary`'si: danger aynı satırlarda bir hatayı işaretliyor.
+*   `SheetStyle.margin`, dokununca sheet'i kapatan scrim şeridi, daha sıkı bir temada artık küçülmüyor: platformun dokunma hedefi kadar kalıyor.
+*   `PantrixSkeletonText` en az bir satır istiyor ve hiç satır verilmeyince `IllegalArgumentException` atıyor: hiçbir şey çizmeyip yine de bir şeyin yüklendiğini söylüyordu.
+*   `PantrixSankeyChart` her düğümü bağlı olduklarıyla aynı hizada tutuyor; bir kolonu geçip ileriye giden akış, kolonun düğümlerinin arkasından değil yanından geçiyor.
+*   On binlerce yeri olan bir grafik çizgilerini, alanlarını, bantlarını, çubuklarını ve mumlarını birkaç kat hızlı çiziyor; yakından bakılan grafik kaydırılırken çizginin altındaki dolgu renklerini koruyor.
+
+### Kaldırılanlar
+
+#### Bileşenler
+
+`com.pantrixui:components`
+
+*   **Kırıcı:** Değer üzerindeki metin alanlarının, 0.3.0'dan beri kullanımdan kalkmış olan `visualTransformation` alan hâlleri: tutulduğundan başka türlü gösterilen bir metin bir `TextFieldState` ve bir `outputTransformation`, bir parola `PantrixSecureTextField` alıyor.
+*   **Kırıcı:** Ayırıcıların `DefaultThickness` ve `DefaultStartIndent`'i: bir ayırıcı söylenmedikçe `1.dp` kalınlığında ve girintisiz.
+*   **Kırıcı:** Daha eski bir sürümle derlenmiş kod için tutulan gizli kurucular ve işlevler. Bir uygulama eskisi gibi derleniyor; Pantrix üzerine kurulu bir kütüphane, her sürümde olduğu gibi yeniden derleniyor.
+
+### Düzeltilenler
+
+#### Foundation
+
+`com.pantrixui:foundation`
+
+*   `PantrixStrings.Arabic` sıfırın altındaki bir niceliği, çevresindeki yazı ters yöne aksa da eksisini rakamlarının önünde tutan işaretle yazıyor: Unicode'un dil verisindeki gibi.
+*   Android'in azaltılmış hareketi, yüksek karşıtlıklı metni ve renk düzeltmesi, kullanıcı uygulama çalışırken açıp kapattıkça izleniyor; bir kez okunuyordu.
+*   `PantrixColors.contentColorFor`, dolgu olarak kullanılan `onSurface` için `textInverse` veriyor: onunla doldurulan bir yüzey üstünde okunan bir renkle yazıyor.
+*   Tanılama, penceresinin boyutu yokken, başka bir sekmenin arkasında açılmış bir tarayıcı sekmesinde olduğu gibi, bir denetimi artık küçük dokunma hedefi diye bildirmiyor.
+*   Tarayıcıda bir yazı tipinin dosyası, ondan kaç ağırlık çizilirse çizilsin, bir kez okunuyor ve ağırlıkları birlikte geliyor: yazı tipini beklemeyen bir uygulama birkaç kez değil, bir kez yeniden yerleşiyor.
+
+#### Bileşenler
+
+`com.pantrixui:components`
+
+*   `PantrixIconButton`'ın ikonundaki ve `PantrixSidebar`'ın raydaki satırındaki rozet bütün çiziliyor: düğmenin şekli, dışına taşan parçayı kesiyordu. Raya sığmayacak kadar uzun bir sayı da rayın kenarını aşmak yerine ikonun başına daha yakın duruyor.
+*   `PantrixTimePicker`, seçim yokken aldığı ilk saatten ve ilk dakikadan başlıyor: `minTime` dokuzken, hiçbiri seçilemeyen, ondan önceki beş saatle açılıyordu. Bir saat alanının seçicisi de, şimdiki saat seçilemiyorsa, orada açılıyor.
+*   Bir `PantrixElasticDatePicker`'ın miktar kutuları, hangi rakamlarla yazılırsa yazılsın, seçicinin geri kalanı gibi dilin kendi rakamlarıyla yazılıyor: Arapçada Batı rakamlarıyla açılıyorlardı.
+*   Bir formun gönderilmesi, uygulamanın dokunarak kullanıldığı Android'de odak almayan ilk hatalı alanı da görünür yere getiriyor: `PantrixSelect` ve `PantrixCheckbox` orada odak almaz.
+*   Enter, değer alan `PantrixTextField`, `PantrixFilledTextField` ve onların kendiliğinden boyutlanan türlerinde, alan tek satırlık olup `keyboardOptions` bir eylem adı vermeyince de `keyboardActions`'ı çalıştırıyor.
+*   Adını `contentDescription`'dan alan bir `PantrixTextArea` TalkBack'in satır ve sayfa adımlarını koruyor.
+*   Android'de klavyeyle açılan `PantrixSelect` ilk seçeneği yerine seçili olandan, açılır penceredeki `PantrixTimePicker` da saatten başlıyor.
+*   Basılı tutulan ya da hızlı basılan bir ok tuşu `PantrixDataTable`'ı ve `PantrixCodeBlock`'u basıldığı kadar kaydırıyor.
+*   `PantrixSheet`, kapanırken `edge`'i, `halfOpen`'ı ya da `fullScreen`'i değişse de en son gösterildiği kenardan ve boyda çıkıyor.
+*   `PantrixSidebar`, raydaki bir bölüme basılmasını temanın analitiğine, sütunda olduğu gibi, `expand` ve `collapse` olarak bildiriyor.
+*   Kenarı olmayan bitişik bir `PantrixButtonGroup`'un düğmeleri arasındaki çizgi, temanın zeminleri için olan kenar rengi yerine dolgularında yazılanın bir payı.
+*   Seçim kabul etmeyen bir takvimde bir aralığın iki ucu aradaki günlerden ayrılıyor.
+*   `PantrixImage`, çağıranın `modifier`'ını her bileşen gibi kendi etiketinin ve açıklamasının dışına koyuyor.
+*   `PantrixCodeEditor` imlecin satırını ekranın dibinden bütünüyle yukarı getiriyor.
+*   Tek satırlık bir metin alanı, klavye açılınca etiketi ve yardım metniyle bütün olarak görünür kalıyor: klavyenin üstünde yalnızca imlecin satırı tutuluyordu.
+*   Android'de `PantrixCodeBlock`, `PantrixCodeEditor` ve `PantrixDiffView`'daki bir sekme, öteki platformlardaki gibi dört boşluk genişliğinde ve sekme olarak kopyalanıyor.
+*   Telefona ya da tablete bağlanan bir fare `PantrixDataTable`'ın başlığının ucunu sürükleyebiliyor, kaydırma çubuklarını ve `PantrixCarousel`'in düğmelerini görüyor; Android'de bağlanan bir klavye bir tablonun, bir kod bloğunun ve bir farkın satırlarını kaydırıyor, ekran okuyucu da `PantrixCodeEditor`'ün tuşlarını duyuyor.
+*   Temanın `background`'u üstündeki bir kartta `PantrixDivider`, `surface`'teki gibi temanın `divider`'ı.
+*   Kendi dolgusu olan aranabilir bir `PantrixSelect`, boş arama alanının sözlerini seçeneklerinden soluk gösteriyor.
+*   Kendi kabı verilen bir metin alanındaki düğmenin odak halkası alanın metin renginde çiziliyor.
+*   `PantrixCodeBlock`, `PantrixJsonView` ya da `PantrixDiffView`'ın düğmesiyle, kopyaladığını hâlâ söylerken yapılan ikinci bir kopya ekran okuyucuya yeniden söyleniyor.
+*   Sayıların ya da anların yatay grafiği, yanındaki sütuna orada yazılanın genişliğini veriyor.
+*   Genişliği seçeneklerinden sorulan bir `PantrixSelect`, bir seçeneğin `leading`'ini ikon sayıyor.
+*   `PantrixTreeView` ve `PantrixLazyTreeView`'ün ok tuşları ne kadar hızlı gelirse gelsin her biri bir adım atıyor: odak bir öncekini izlemeden basılan bir tuş, odağın ayrıldığı satırdan yürüyordu.
+*   Kendiliğinden dönen bir `PantrixCarousel`, bir düğmesine tıklandıktan sonra fare gidince dönmeyi sürdürüyor: onu yalnızca klavyenin odağı bekletiyor.
+*   Bir grafiğin ipucuna sığmayan uzun bir değer kesiliyor, serisinin adı yanında kalıyor.
+*   iPhone Duo'nun dış ekranında bir `PantrixPageScaffold`'un `actions`'ı ve `trailing`'i sistemin dikey çubuğunda üst üste duruyor, boyuna sığmayanlar sayfanın menüsünde: yan yana dizilince ekranın dışına taşıyorlardı.
+*   Dar bir `PantrixDataTable`'ın listesinde tek bir düğme olan bir kaydın bütün değerleri, kolonları düz yazıysa VoiceOver'a veriliyor: iOS'ta Compose bir düğmenin yalnızca ilk beş yazısını okuyor.
+*   `PantrixKeycaps`'ın Apple sistemlerinde yazdığı işaretlerin hepsi, sistemin kendi yazı tipiyle, aynı kalınlıkta: `⇧` iOS'ta ve tarayıcıda inceydi. Bir kısayolun tuş kapakları aynı boyda.
+*   `PantrixDiagnosticsInspector`'ın bulguları sheet'lerinin yanlarında boşluk bırakıyor; düğmesi iPhone Duo'nun dış ekranındaki sistemin dikey bar'ının dışında duruyor.
+*   `PantrixDiffView` tarayıcıda uzun iki metni sayfanın iki karesi arasında azar azar karşılaştırıyor; karşılaştırma bitene kadar sayfayı tutuyordu.
+*   Bir grafiğin, tarih alanının, takvimin, dosya bırakma bölgesinin, çoklu seçimin ve diff'in ekran okuyucuya söyledikleri dilin kendi işaretleriyle birleştiriliyor: Arapça kendi virgülüyle sıralıyor.
+*   `PantrixPieChart`'ın dışındaki yazılar, değerler değişirken dilimlerle birlikte yeni yerlerine gidiyor, atlamıyor.
+*   `PantrixScatterChart`'ın görünmeyen noktalarında ve `PantrixGanttChart`'ın görünmeyen görevlerinde ekran okuyucunun durağı yok.
+*   Masaüstünde ve tarayıcıda `PantrixTreeView` ile `PantrixLazyTreeView`'ın bir satırına, takvimin bir gününe ve `PantrixToolbar`'ın bir düğmesine fareyle basmak odağı ona verir, oklar oradan sürer: önceden odağı yalnızca Tab'ın durduğu öğe alıyordu.
+*   Bir basıştan sonra oklar ve bir kontrolde gezen öteki tuşlar, gittikleri yerde odak halkasını gösterir: `PantrixTreeView`, `PantrixJsonView`, `PantrixToolbar`, `PantrixTabs`, `PantrixRadioGroup`, `PantrixSegmentButton`, takvimler ve saat ile gezinmenin bar'ları, şeridi ve yan menüsü. Önceden halkayı yalnızca Tab geri getiriyordu.
+*   Çizgi grafiğinin değer etiketleri, noktanın kendi çizgisinin geçmediği yanına yazılır; çizgi iki yandan da geçiyor ve yakında başka bir nokta duruyorsa yazılmaz.
+*   Satırlarına göre alçak kalan bir `PantrixGanttChart`'ın adları birbirinin üstüne geleceği yerde yazılmaz; önce grupların adları kalır.
+*   Dar bir sankey'in son iki sütununun adları aralarındaki yeri paylaşır, üst üste yazılmaz.
+*   `PantrixFileDrop`, üstünde bir dosya sürüklenirken tanılamada okunması zor diye bildirilmez: o sırada görünmeyen eylemi ölçülüyordu.
 
 ## [0.4.0] - 2026-12-22
 
