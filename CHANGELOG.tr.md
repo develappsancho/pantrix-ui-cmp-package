@@ -8,6 +8,97 @@ Pantrix UI'da nelerin değiştiği, kütüphaneyi kullanan biri için.
 *   **Kırıcı değişiklikler:** 1.x içinde bir sürümle derlenen bir uygulama, sonraki her sürümle olduğu gibi derlenir; söz CONTRIBUTING.tr.md'dedir. 1.0.0'dan önce bir minor sürüm API'yi bozabiliyordu. Bozan bir değişiklik **Kırıcı** diye işaretlenir.
 *   **Hangi değişiklik satır alır:** hangilerinin aldığını ve satırın nasıl yazıldığını CONTRIBUTING.tr.md anlatır.
 
+## [1.1.0] - 2026-12-30
+
+1.1.0, 1.0.0 üzerine kurulan uygulamaların istediklerini getirir. Bir liste satırı bütünüyle bir anahtar ya da onay kutusu olabiliyor, platformun paylaşım sayfası dosya da alıyor, bir veri tablosunun satırları başlıkların altında gruplanıyor, bir kısayol yazılan karakterin kendisi olabiliyor. Sankey grafiğinin, yığılmış çubukların, durum izleyicinin, listeyle ayrıntısının, gezinme şeridinin, kenar çubuğunun, sheet'in ve dolu metin alanının daha ince ayarları var. Yarım yazılmış bir tarih formunun gönderilmesini engelliyor, ekran okuyucu bir grafiğin her serisine basabiliyor, Android'de bir modal açıldığı sayfanın yazı boyutunu koruyor. 1.0.0'daki bir uygulama olduğu gibi derlenir; yalnızca `HapticType` üzerindeki `else`'siz bir `when`'in sayacağı yeni bir değer var.
+
+### Eklenenler
+
+#### Foundation
+
+`com.pantrixui:foundation`
+
+*   `ShareSheet.share` dosya da gönderiyor, bir resim de, yanlarında bir metinle; `ShareSheet.takesFiles` sayfanın bunu yapıp yapmadığını söylüyor. Android'de onları kütüphanenin kendi sağlayıcısı ödünç veriyor, `<uygulamanın kimliği>.com.pantrixui.shared`; onu uygulamaya `foundation`'ın manifesti ekliyor. `TestShareSheet` dosyaları `sharedFiles`'ta tutuyor.
+*   `PantrixShortcut('?')`, hangi tuşta olursa olsun, yazılan karakterle bir kısayol: `PantrixKeycaps` onu bir kapağa yazıyor, `Modifier.onShortcut` bir alanın yazmadığı yerde çalıştırıyor.
+*   `HapticType.KeyPress`, uygulamanın çizdiği bir klavyenin tuşu için: Android'in klavye dokunuşu, iOS'un seçimi. Uygulamanın `HapticType` üzerindeki `else`'siz bir `when`'i onu da saymalı.
+*   `PantrixStrings.spaceKey`, boşluk tuşunun bir kapakta nasıl anıldığı, ve onun için `PantrixShortcut.keysOn` ile `writtenOn`'un `strings`'i: Türkçe bir sayfa "Boşluk" diyor.
+
+#### Bileşenler
+
+`com.pantrixui:components`
+
+*   `LocalPantrixBarUpright`, bir `PantrixTopBar`'a gezinme ikonu ve eylemleri olarak verilenlere sistemin dikey bar'ında, iPhone Duo'nun bir düğmenin yazısının kesildiği dar sütununda durduklarını söylüyor.
+*   `PantrixSankeyChart` `labels` alıyor: her düğümün saydığı miktar, adından sonra, `ChartDataLabels`'ının `format`'ının yazdığı gibi, örneğin bütünün payı olarak. İkisine birden yer yoksa ad kısalır, değer durur.
+*   `SankeyLink.color`: bir akışın, çıktığı düğümün rengi yerine kendi rengi; bandı ve tooltip'teki satırı için.
+*   `PantrixDataTable` `rowGroup` alıyor, bir satırın içinde olduğu `DataTableGroup`: grubun art arda gelen satırlarının üstünde, kolonları boydan boya geçen bir başlık duruyor ve grubun adını, sayısını yazıyor; tabloda da, dar bir tablonun dönüştüğü listede de. `groupHeader` ikisinin yerine başlığın içini çiziyor, `DataTableStyle.groupMinHeight` başlığı bir satırdan alçak ya da yüksek yapıyor.
+*   `PantrixListItem` `supportingLeading` alıyor: `supportingText`'in önünde, onun ilk satırının ortasında bir etiket, küçük bir ikon ya da bir nokta. İkisine yer yetmeyince metin kesiliyor.
+*   `NavigationRailStyle.indicatorHoldsLabel` ile bir `PantrixNavigationRail`'in hapı bulunulan hedefin ikonunu ve etiketini birlikte sarıyor; `indicatorShape` hapın şekli.
+*   `FilledTextFieldStyle`'da yazılanın ve yer tutucunun kalınlığı için `textWeight` ve `placeholderWeight`, etiketin boş bir alanın üstünde de küçük durduğu ve yer tutucunun altında kaldığı `keepsLabelRaised` var. `FilledTextFieldColors.outline` dinlenirken çizilen çerçeve.
+*   `SheetStyle`'da başlığın ve çarpının sheet'in kenarlarından uzaklığı olan `horizontalPadding`, bir yan sheet'in çarpısını çerçeveli bir düğmenin içine alan `closeButtonShape` var. `SheetColors`'ın `closeContainer`'ı ve `closeBorder`'ı o düğmenin.
+*   `PantrixListItem` `checked` ve `onCheckedChange` alıyor: bütünüyle bir anahtar ya da onay kutusu olan (`ListItemControl`) bir satır. Neresine basılsa çevriliyor, ekran okuyucuya tek bir denetim ve bir yere götüren satırlarla aynı hizada. `controlPosition` denetimi satırın sonuna ya da başına koyuyor.
+*   `StatusBlock.fraction` bir `PantrixStatusTracker`'ın bloğunu kısmen dolduruyor, `highlighted` bloklarının bir aralığının altına çizgi çiziyor.
+*   `ChartStyle.stackGap` yığılmış çubukların parçalarını birbirinden ayırıyor.
+*   `ListDetailScaffoldStyle.besideFrom`, `SupportingPaneScaffoldStyle`'daki gibi, listeyle ayrıntının hangi genişlik sınıfından başlayarak yan yana durduğu: dik tutulan bir tablet için `Medium`.
+*   `SidebarStyle.headerDivider` bir `PantrixSidebar`'ın başlığının altındaki çizgiyi kaldırıyor.
+
+### Değişenler
+
+#### Foundation
+
+`com.pantrixui:foundation`
+
+*   Pantrix Symbols'te bir `PantrixShortcut`'ın Apple'ın sistemlerinde yazıldığı oklar da var, `← ↑ → ↓ ↩ ↖ ↘`: kendi yazı tipinde olmayan bir marka tarayıcıda onların yerine kutu, Enter için de emoji çiziyordu.
+
+#### Bileşenler
+
+`com.pantrixui:components`
+
+*   `PantrixElasticDatePicker`'ın `timeWindowButtons`'ı, alanın yanında durunca aralığın sözlerine yer kalmıyorsa, telefonda olduğu gibi, alanın altına iner.
+*   `PantrixTwoPane` her panelin içeriğine panelin yerini pencere olarak söylüyor: `PantrixTheme.window` ve `PantrixTheme.layout` dar bir panelde de bütün pencereyi söylüyordu, panel iskeletlerinde ise hiç öyle değildi.
+*   Kat yeri yerinin içinden dik geçen, düz açılmış bir katlanabilirde `PantrixListDetailScaffold` listeyi ve ayrıntıyı en az genişliklerinden, `minListWidth` ve `minDetailWidth`'ten başlayarak yan yana gösteriyor: yanında bir ray duran böyle bir ekran ona tek panel bırakıyordu.
+*   Yalnızca okunan, `onClick`'i ya da `onCheckedChange`'i olmayan bir `PantrixCheckbox`, `PantrixRadioButton` ve `PantrixSwitchButton` dokunma hedefi ayırmıyor: kendisi basılan bir karttaki, kartın koyduğu yerde duruyor. Devre dışı olan hedefini koruyor.
+
+#### Araçlar
+
+`com.pantrixui:detekt-rules`
+
+*   detekt'in `UntaggedControl`'ı, `onClick` verilip `tagKey` verilmeyen `PantrixCard` ve `PantrixTag`'i de bildiriyor.
+*   detekt'in `UntaggedControl`'ı, `onCheckedChange` verilip `tagKey` verilmeyen bir `PantrixListItem`'ı bildiriyor.
+
+### Düzeltilenler
+
+#### Foundation
+
+`com.pantrixui:foundation`
+
+*   `PantrixStrings.timeWords`'ün sözleri paketlerinin `digits`'iyle sayıyor: 0–9 rakamları verilen bir Arapça paket "15 gün önce"yi Arapçanın kendi rakamlarıyla yazıyordu.
+
+#### Bileşenler
+
+`com.pantrixui:components`
+
+*   iPhone Duo'nun sütununda bir `PantrixTopBar`'ın düğmelerinin çevresindeki çizgi düğmelerin arkasında: bir düğmenin köşesindeki rozetin üstünden geçiyordu.
+*   Bir pencere küçültülünce ya da bir cihaz katlanınca veya döndürülünce daralan `scrollable` bir `PantrixTabs` satırı seçili sekmesini görünürde tutuyor: sekme satırın kenarının dışında kalıyordu.
+*   `PantrixDataTable`'ın `fitsContent` olan bir kolonunda, satırlar onun sırasında olsun olmasın başlığına ve birkaç kolonlu bir sıradaki yerine yer var: yoğun bir ekrandaki tarayıcı böyle bir başlığı, her platform da `sortedHeaderTextStyle`'ı daha dar olanı kesiyordu.
+*   Yazılan ama bir değer etmeyen bir tarih ya da saat, yarım kalan ya da ilkinden önce, sonuncusundan sonra olan, alan zorunlu olmasa da formun gönderilmesini engelliyor: alan hatasını gösterirken form onsuz gidiyordu. Devre dışı bir alan formu tutmuyor: onu kimse düzeltemez.
+*   Devre dışı bir `PantrixTextArea` ya da `PantrixFilledTextArea`, `maxLength`'ini aşan metniyle formun gönderilmesini engellemiyor: onu kimse kısaltamaz.
+*   `FormState.reset` bir tarih ya da saat alanında bir değer etmeyen rakamları da siliyor: alanda kalıyorlardı.
+*   Takvimin ayını çeviren oklar ve başlığı, yedi günden dar bir takvimde de geniş bir takvimdeki kadar yüksek, Android'de 48dp: günlerle birlikte alçalıp bir parmağın dokunma hedefinin altına iniyorlardı.
+*   Ekran okuyucu bir `PantrixChart`'ta ve yuvarlak grafiklerde bir yerin her serisine basabiliyor, ötekilere o yerin adlarıyla anılan eylemleri olarak; `ChartTooltip(shared = false)` iken gösterdiği yer de o serinin: yalnız ilk seriye basılabiliyordu.
+*   Liste olarak gösterilen bir `PantrixDataTable`'ın `selectedCell`'inin çerçevesi bir kaydın iki satırının arasından fazla taşmıyor: üstündeki sözlerden geçiyordu.
+*   `PantrixCodeEditor`'ün kendi işareti olan bir satırı iOS'ta, masaüstünde ve web'de de bandında okunan tek renkle yazılıyor: parçaları kendi renklerinde kalıyordu.
+*   `PantrixMeterGroup`'un açıklaması çubuk boyunca `ChartLegendAlignment`'ının dediği yerde, söylenmedikçe ortada duruyor: hep başta duruyordu.
+*   Bir bileşenin ekran okuyucuya birkaç parçada söyledikleri dilinin kendi işaretiyle, `listSeparator`'la ayrılıyor: saat alanlarında, `PantrixElasticDatePicker`'da, rozetli bir gezinme hedefinde, `PantrixDataTable`'da, `PantrixDiffView`'da, ağaçlarda, `PantrixJsonView`'da ve `PantrixGraph`'ta. Arapçaya Latin virgülü veriliyordu.
+*   Bir `PantrixDialog`'un, `PantrixSheet`'in ve `PantrixPopover`'ın içeriği ilk ve son denetiminin odak halkasını bütün gösteriyor: kaydırma, halkanın kenardaki yanını kesiyordu.
+*   Android'de bir `PantrixDialog`'un, `PantrixSheet`'in ya da başka bir modalın içindekiler açıldığı yerin `LocalDensity`'siyle çiziliyor: uygulamanın kendi yazı ölçeği orada unutuluyordu.
+*   `PantrixTextField`'ın KDoc'undaki arama alanı örneği derleniyor.
+
+#### Araçlar
+
+`com.pantrixui:detekt-rules`
+
+*   detekt'in `UntaggedControl`'ı, etiketini `modifier`'ında `Modifier.pantrixTestTag` ile koyan bir kontrolü de Compose'un `testTag`'iyle koyan gibi kabul ediyor: kütüphanenin kendi modifier'ını bildiriyordu.
+
 ## [1.0.0] - 2026-12-23
 
 1.0.0, Pantrix UI'ın ilk kararlı sürümüdür: Android, iOS, masaüstü ve web için, içinde Material olmadan Compose Foundation üstüne kurulu 108 bileşen. Bundan sonra 1.x'in bir sürümüyle derlenen bir uygulama, sonraki her sürümle olduğu gibi derlenir (CONTRIBUTING.tr.md). Bu yüzden API'de değişecek ne kaldıysa burada, tek seferde değişir: bir dil paketinin sözcükleri, grafiklerin yığılması, yönü ve adları, her grafikte tek bir parametre sırası, sekmelerle gezinme için tek bir rozet; kullanımdan kaldırılmış ya da gizli olanlar da gider. Her biri aşağıda, yerine geçenle birlikte **Kırıcı** diye işaretlidir; 0.4.0'dan gelen bir uygulama yalnızca orada adı geçen çağrıları değiştirir.
